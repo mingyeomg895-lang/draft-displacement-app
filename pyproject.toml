@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "draft-displacement-app"
+version = "0.1.0"
+description = "Web app for draft-based displacement lookup from a hydrostatic table"
+requires-python = ">=3.12"
+dependencies = [
+    "streamlit>=1.40",
+    "openpyxl>=3.1",
+    "ezdxf>=1.4",
+    "pypdfium2>=5.15,<6",
+    "rapidocr>=3.10,<4",
+    "onnxruntime>=1.20",
+    "xlrd>=2.0",
+    "msvc-runtime>=14.51; platform_system == 'Windows'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["draft_displacement*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
